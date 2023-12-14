@@ -5,43 +5,53 @@ Les outils intéressants dans cette situation :
 •	named -g sur les serveurs DNS (Resolveur et SOA)
 
 •	touch /var/lib/dhcp/dhcpd.leases puis dhcpd -cf /etc/dhcp/dhcpd.conf sur le serveur DHCP.
+
 Après avoir lancer ces commandes, j’ai vérifié si le client possédé un « IP    adresse »
+
 •	ip addr :
- 
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/50627e26-5cde-4dec-8fd8-725971de7e8f)
 
 •	Ping 8.8.8.8 :
- 
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/377bfc60-dab2-444d-8ca1-aad82c6210cc)
 
 nslookup [www.google.com](http://www.google.com/) : 
 dig [www.google.com](http://www.google.com/) @192.168.0.3 
 
- 
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/d9d6225d-2f61-4778-bf76-9703c88b8155)
 
 Puisque le serveur DHCP ne peut pas 
 Description du problème 
 
-Où se trouve l’erreur 
+- Où se trouve l’erreur 
 L’erreur se trouve dans le fichier de configuration avec le chemin : « etc/dhcp/dhcpd.conf »
 
-Quel est le lien entre les symptômes de cette erreur
+- Quel est le lien entre les symptômes de cette erreur
  A compléter 
-Proposition de solution
+### Proposition de solution
 Pour pouvoir régler le problème, il faut ajouter la ligne suivante dans le fichier de configuration :
 
 => « option domain-name-servers 192.168.0.1; »
- 
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/3b50ae76-2150-4360-b0fd-9f23c99594fc)
+
 =>    service isc-dhcp-server stop
 
 OUTPUT
 
 ping [www.google.com](http://www.google.com/) 
  
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/d3987206-e8f8-4d09-bbbd-f97de45d0aad)
 
 dig [www.google.com](http://www.google.com/)
  
 
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/0e705649-f9af-48a1-89af-3972f62b3d5d)
+
 
 ## Description situation 2
+
  L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
 
 Les outils à utiliser dans cette situation :
