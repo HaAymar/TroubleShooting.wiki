@@ -60,22 +60,31 @@ Les outils à utiliser dans cette situation :
 
 « ping « : pour pinger le site intranet 
 Description du problème
- 
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/4b17b2bc-5aa7-4308-aac0-01b44a52653d)
+
 Cela signifie que le résolveur ne peut pas trouver le SOA qui contient l’adresse de « formation. lab. » pour cela il faudra regarder dans la configuration du résolveur pour pouvoir permettre une redirection 
 Proposition de solution
 Il faudra voir dans les fichiers de configuration du résolveur 
 
 Chemin : « cd /etc/bind » fichier : « named.conf »
 
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/32a42a1f-8f06-40c5-8a0d-72eacc0d9678)
+
  
 
 ## Description situation 3
 
 Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
- 
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
 
 Le problème se trouve au niveau du « Serveur SOA »
- 
 
- 
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ac66ca00-d398-4c31-b611-a5c7ab8cde3a)
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/dc0cdf1b-5b87-48e5-a812-e829512d9282)
+
 Il faudra supprimer le «.formation.lab »
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ffafd714-21d2-4cf7-9770-9959256e3b1d)
