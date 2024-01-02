@@ -21,7 +21,7 @@ La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS
 
 La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
 
-- Capture des traces avec Wireshark
+- Capture des traces avec Wireshark sur le "dhcp"
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/253e4cab-1130-438a-846e-a5467923d773)
 
@@ -58,7 +58,7 @@ La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS
 
 La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
 
-- Capture des traces avec Wireshark
+- Capture des traces avec Wireshark sur le "résolveur"
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
 
