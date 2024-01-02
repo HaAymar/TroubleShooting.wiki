@@ -27,17 +27,19 @@ La commande "nslookup" permet d'interroger le résolveur pour obtenir des inform
 Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
 
 ### Description du problème
+
 Après avoir effectué un ping vers 8.8.8.8 et [www.google.com](http://www.google.com/), on constate que le client possède bien l'adresse IP et qu'il a accès à Internet. L'analyse des traces Wireshark nous informe d'un problème de résolution du domaine : [www.google.com](http://www.google.com/). Le problème se situe au niveau de la configuration du serveur DHCP, car le résolveur ne parvient pas à recevoir les requêtes émises par le client lorsqu'on effectue un ping. De plus, après avoir effectué un ping vers [www.google.com](http://www.google.com/) au niveau du résolveur, nous obtenons bien le résultat:
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ca3bad0d-3259-4a33-b3fd-39afccfa9ad7)
 
 ### Proposition de solution
 
-Corrigez le fichier de zone en ajoutant les points manquants sur la ligne dans le fichier de zone "@ IN SOA soa.formation.lab." et sur la ligne "@ IN NS soa.formation.lab."
+La solution est d'ajouter dans le configuration du dhcp la ligne suivante : `option domain-name-servers 192.168.0.1` pour pouvoir specifier l'adresse IP du résolveur à utiliser par les clients DHCP
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
 
 Le rendu:
+
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/c07f3402-03f4-46f1-b78c-f768c5fbd80b)
 ## Description de la situation 3
 
