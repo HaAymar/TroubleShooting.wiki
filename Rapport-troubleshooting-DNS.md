@@ -12,7 +12,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 Les outils pertinents dans cette situation sont :
 - `ping www.google.com` : ne fonctionne pas
-- `ping 8.8.8.8 : fonctionne correctement
+- `ping 8.8.8.8`: fonctionne correctement
 - `ping www.formation.lab` : ne fonctionne pas
 
 La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS d'une cible.
