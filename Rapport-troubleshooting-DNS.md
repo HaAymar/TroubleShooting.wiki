@@ -34,15 +34,18 @@ Après avoir effectué un ping vers 8.8.8.8 et [www.google.com](http://www.googl
 
 ### Proposition de solution
 
-La solution est d'ajouter dans le configuration du dhcp la ligne suivante : `option domain-name-servers 192.168.0.1` pour pouvoir specifier l'adresse IP du résolveur à utiliser par les clients DHCP
+La solution est d'ajouter dans le configuration du dhcp la ligne suivante `option domain-name-servers 192.168.0.1` pour pouvoir specifier l'adresse IP du résolveur à utiliser par les clients DHCP
 
-![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ff96af98-e948-41e4-847c-cfb80926f47c)
+
+ ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/50201a83-b687-4760-8281-fecfde9842f5)
 
 Le rendu:
 
-![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/c07f3402-03f4-46f1-b78c-f768c5fbd80b)
-## Description de la situation 3
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/50201a83-b687-4760-8281-fecfde9842f5)## Description de la situation 3
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/6771f60b-aeb5-41e5-a774-992a9c13296c)
 
+## Description de la situation 3
 Tout comme dans la situation 2, l'employé utilisant le poste "Client-1" a un accès normal à Internet, mais il ne peut plus accéder au site intranet de l'entreprise.
 
 ### Collecte des symptômes
