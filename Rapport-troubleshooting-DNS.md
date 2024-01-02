@@ -10,8 +10,8 @@ Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès
 ### Collecte des symptômes
 Les outils intéressants dans cette situation : 
 - ping www.google.com : fonctionne bien  
-  ping "ip_adresse_web": fonctionne bien
-  ping www.formation.lab : ne fonctionne pas
+- ping "ip_adresse_web": fonctionne bien
+- ping www.formation.lab : ne fonctionne pas
 
 Le "ping" facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
 
