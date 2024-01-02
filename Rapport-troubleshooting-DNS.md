@@ -23,7 +23,7 @@ La commande "nslookup" permet d'interroger le résolveur pour obtenir des inform
 
 - Capture des traces avec Wireshark
 
-![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
 
 Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
 
