@@ -13,11 +13,10 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 Les outils pertinents dans cette situation sont :
 - `ping www.google.com` : ne fonctionne pas
 - `ping 8.8.8.8`: fonctionne correctement
-- `ping www.formation.lab` : ne fonctionne pas
 
 La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS d'une cible.
 
-- `nslookup www.formation.lab` : NOT FOUND: NXDOMAIN
+- `nslookup www.google.com` : NOT FOUND: NXDOMAIN
 
 La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
 
@@ -28,10 +27,9 @@ La commande "nslookup" permet d'interroger le résolveur pour obtenir des inform
 Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
 
 ### Description du problème
+Après avoir effectué un ping vers 8.8.8.8 et [www.google.com](http://www.google.com/), on constate que le client possède bien l'adresse IP et qu'il a accès à Internet. L'analyse des traces Wireshark nous informe d'un problème de résolution du domaine : [www.google.com](http://www.google.com/). Le problème se situe au niveau de la configuration du serveur DHCP, car le résolveur ne parvient pas à recevoir les requêtes émises par le client lorsqu'on effectue un ping. De plus, après avoir effectué un ping vers [www.google.com](http://www.google.com/) au niveau du résolveur, nous obtenons bien le résultat:
 
-L'erreur se trouve dans le fichier de zone pour les enregistrements de ressources (Resources Record) sur le serveur SOA. Le FQDN (Fully Qualified Domain Name) n'est pas correctement formaté. Dans cette situation, il sera nécessaire de le corriger en ajoutant un point "." à la fin du FQDN dans le fichier de configuration.
-
-Le lien avec les symptômes réside dans le fait que lorsqu'un ping est effectué sur www.formation.lab, le fichier de zone SOA interprète incorrectement le nom du FQDN. Celui-ci est interprété comme étant "soa.formation.lab.formation.lab", alors que ce nom n'existe pas.
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ca3bad0d-3259-4a33-b3fd-39afccfa9ad7)
 
 ### Proposition de solution
 
