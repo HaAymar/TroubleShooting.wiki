@@ -5,7 +5,7 @@ Avant de commencer le troubleshooting, démarrer tous les services avec les comm
 - dhcpd -cf /etc/dhcp/dhcpd.conf : sur le serveur dhcp
 
 ## Description situation 1
-L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau. 
+Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise. 
 
 ### Collecte des symptômes
 Les outils intéressants dans cette situation : 
@@ -21,9 +21,19 @@ Il permet d'interroger le résolveur afin d'obtenir des informations sur la rés
 
 - Capture pour les traces wireshark
 
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
 
+### Déscription du problème
 
+L'erreur réside dans le fichier de zone pour les enregistrements de ressources (Resources Record) sur le serveur SOA. Le FQDN (Fully Qualified Domain Name) n'est pas correctement formaté. Dans cette situation, il sera nécessaire de le mettre en conformité en ajoutant un point "." à la fin du FQDN dans le fichier de configuration.
 
+Le lien avec les symptômes réside dans le fait que lorsqu'un ping est effectué sur www.formation.lab , le fichier de zone SOA interprète incorrectement le nom du FQDN. Celui-ci est interprété comme étant "soa.formation.lab.formation.lab" alors que ce nom n'existe pas 
+
+### Proposition de solution
+
+Corriger le fichier de zone en ajoutant les points manquants sur la ligne dans le fichier de zone "@ IN SOA soa.formation.lab." et sur la ligne "@ IN NS soa.formation.lab."
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
 
 ------------------------------------------------------------------------------------------
 Le ping facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
