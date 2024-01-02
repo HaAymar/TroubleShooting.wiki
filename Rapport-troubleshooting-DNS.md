@@ -4,6 +4,43 @@ Avant d'entamer le processus de résolution des problèmes, démarrez tous les s
 - `named -g` : sur les serveurs DNS (Résolveur et SOA)
 - `dhcpd -cf /etc/dhcp/dhcpd.conf` : sur le serveur DHCP
 
+## Description de la situation 1
+
+L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.  
+
+### Collecte des symptômes
+
+Les outils pertinents dans cette situation sont :
+- `ping www.google.com` : ne fonctionne pas
+- `ping 8.8.8.8 : fonctionne correctement
+- `ping www.formation.lab` : ne fonctionne pas
+
+La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS d'une cible.
+
+- `nslookup www.formation.lab` : NOT FOUND: NXDOMAIN
+
+La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
+
+- Capture des traces avec Wireshark
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/253e4cab-1130-438a-846e-a5467923d773)
+
+Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
+
+### Description du problème
+
+L'erreur se trouve dans le fichier de zone pour les enregistrements de ressources (Resources Record) sur le serveur SOA. Le FQDN (Fully Qualified Domain Name) n'est pas correctement formaté. Dans cette situation, il sera nécessaire de le corriger en ajoutant un point "." à la fin du FQDN dans le fichier de configuration.
+
+Le lien avec les symptômes réside dans le fait que lorsqu'un ping est effectué sur www.formation.lab, le fichier de zone SOA interprète incorrectement le nom du FQDN. Celui-ci est interprété comme étant "soa.formation.lab.formation.lab", alors que ce nom n'existe pas.
+
+### Proposition de solution
+
+Corrigez le fichier de zone en ajoutant les points manquants sur la ligne dans le fichier de zone "@ IN SOA soa.formation.lab." et sur la ligne "@ IN NS soa.formation.lab."
+
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
+
+Le rendu:
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/c07f3402-03f4-46f1-b78c-f768c5fbd80b)
 ## Description de la situation 3
 
 Tout comme dans la situation 2, l'employé utilisant le poste "Client-1" a un accès normal à Internet, mais il ne peut plus accéder au site intranet de l'entreprise.
@@ -39,6 +76,8 @@ Corrigez le fichier de zone en ajoutant les points manquants sur la ligne dans l
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
 
+Le rendu:
+![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/c07f3402-03f4-46f1-b78c-f768c5fbd80b)
 ------------------------------------------------------------------------------------------
 Le ping facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
 Liste des outils : ping, traceroute, ip a, dig/nslookup, nmap, netstat, links, mutt, affichage de fichiers systèmes, affichage de logs, ... 
