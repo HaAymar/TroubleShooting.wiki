@@ -1,8 +1,32 @@
+## Démarrage des services
+
+Avant de commencer le troubleshooting, démarrer tous les services avec les commandes suivantes:
+- named -g : sur les serveurs DNS (Resolveur et SOA)
+- dhcpd -cf /etc/dhcp/dhcpd.conf : sur le serveur dhcp
+
 ## Description situation 1
 L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau. 
 
 ### Collecte des symptômes
-Les outils intéressants dans la situation, Pour chacun d'eux : 
+Les outils intéressants dans cette situation : 
+- ping www.google.com : fonctionne bien  
+  ping "ip_adresse_web": fonctionne bien
+  ping www.formation.lab : ne fonctionne pas
+
+Le "ping" facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
+
+- nslookup www.formation.lab : NOT FOUND: NXDOMAIN
+
+Il permet d'interroger le résolveur afin d'obtenir des informations sur la résolution du domaine
+
+- Capture pour les traces wireshark
+
+
+
+
+
+------------------------------------------------------------------------------------------
+Le ping facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
 Liste des outils : ping, traceroute, ip a, dig/nslookup, nmap, netstat, links, mutt, affichage de fichiers systèmes, affichage de logs, ... 
 ### Identification avec Trace Wireshark
 - A Mettre Ici
