@@ -2,6 +2,7 @@
 L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau. 
 
 ### Identification avec Trace Wireshark
+- A Mettre Ici
 
 Les outils intéressants dans cette situation :
 •	named -g sur les serveurs DNS (Resolveur et SOA)
