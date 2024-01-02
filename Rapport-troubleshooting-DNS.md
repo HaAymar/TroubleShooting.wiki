@@ -5,6 +5,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 - A Mettre Ici
 
 Les outils intéressants dans cette situation :
+- Listé les et ajouter les descriptions
 •	named -g sur les serveurs DNS (Resolveur et SOA)
 
 •	touch /var/lib/dhcp/dhcpd.leases puis dhcpd -cf /etc/dhcp/dhcpd.conf sur le serveur DHCP.
