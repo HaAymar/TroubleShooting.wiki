@@ -45,13 +45,14 @@ Le rendu:
 
 ### Description situation 2
 
- L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
 
+### Collecte des symptômes
 Les outils à utiliser dans cette situation :
 
-« dig « ou « nslookup » pour voir si le site intranet de l’entreprise répond bien aux requêtes 
+« dig « et « nslookup » pour voir si le site intranet de l’entreprise répond bien aux requêtes 
 
-« ping « : pour pinger le site intranet 
+« ping « : pour vérifier l'accessibilité IP et la résolution DNS d'une cible 
 Description du problème
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/4b17b2bc-5aa7-4308-aac0-01b44a52653d)
