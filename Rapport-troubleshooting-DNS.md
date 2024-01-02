@@ -1,9 +1,11 @@
 ## Description situation 1
 L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau. 
 
+### Collecte des symptômes
+Les outils intéressants dans la situation, Pour chacun d'eux : 
+Liste des outils : ping, traceroute, ip a, dig/nslookup, nmap, netstat, links, mutt, affichage de fichiers systèmes, affichage de logs, ... 
 ### Identification avec Trace Wireshark
 - A Mettre Ici
-
 Les outils intéressants dans cette situation :
 - Listé les et ajouter les descriptions
 
@@ -27,7 +29,7 @@ dig [www.google.com](http://www.google.com/) @192.168.0.3
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/d9d6225d-2f61-4778-bf76-9703c88b8155)
 
 Puisque le serveur DHCP ne peut pas 
-Description du problème 
+### Description du problème 
 
 - Où se trouve l’erreur 
 L’erreur se trouve dans le fichier de configuration avec le chemin : « etc/dhcp/dhcpd.conf »
