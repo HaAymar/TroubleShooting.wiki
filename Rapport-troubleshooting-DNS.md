@@ -6,13 +6,13 @@ Avant d'entamer le processus de résolution des problèmes, démarrez tous les s
 
 ## Description de la situation 1
 
-L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.  
+L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
 
 ### Collecte des symptômes
 
 Les outils pertinents dans cette situation sont :
 - `ping www.google.com` : ne fonctionne pas
-- `ping 8.8.8.8`: fonctionne correctement
+- `ping 8.8.8.8` : fonctionne correctement
 
 La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS d'une cible.
 
@@ -22,23 +22,22 @@ La commande "nslookup" permet d'interroger le résolveur pour obtenir des inform
 
 - Capture des traces avec Wireshark sur le "dhcp"
 
-![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/253e4cab-1130-438a-846e-a5467923d773)
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/253e4cab-1130-438a-846e-a5467923d773)
 
 Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
 
 ### Description du problème
 
-Après avoir effectué un ping vers 8.8.8.8 et [www.google.com](http://www.google.com/), on constate que le client possède bien l'adresse IP et qu'il a accès à Internet. L'analyse des traces Wireshark nous informe d'un problème de résolution du domaine : [www.google.com](http://www.google.com/). Le problème se situe au niveau de la configuration du serveur DHCP, car le résolveur ne parvient pas à recevoir les requêtes émises par le client lorsqu'on effectue un ping. De plus, après avoir effectué un ping vers [www.google.com](http://www.google.com/) au niveau du résolveur, nous obtenons bien le résultat:
+Après avoir effectué un ping vers 8.8.8.8 et [www.google.com](http://www.google.com/), on constate que le client possède bien l'adresse IP et qu'il a accès à Internet. L'analyse des traces Wireshark nous informe d'un problème de résolution du domaine : [www.google.com](http://www.google.com/). Le problème se situe au niveau de la configuration du serveur DHCP, car le résolveur ne parvient pas à recevoir les requêtes émises par le client lorsqu'on effectue un ping. De plus, après avoir effectué un ping vers [www.google.com](http://www.google.com/) au niveau du résolveur, nous obtenons bien le résultat :
 
-![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ca3bad0d-3259-4a33-b3fd-39afccfa9ad7)
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/ca3bad0d-3259-4a33-b3fd-39afccfa9ad7)
 
 ### Proposition de solution
 
-La solution est d'ajouter dans le configuration du dhcp la ligne suivante `option domain-name-servers 192.168.0.1` pour pouvoir specifier l'adresse IP du résolveur à utiliser par les clients DHCP
+La solution est d'ajouter dans la configuration du DHCP la l
+
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/ff96af98-e948-41e4-847c-cfb80926f47c)
-
- ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/50201a83-b687-4760-8281-fecfde9842f5)
 
 Le rendu:
 
@@ -80,6 +79,7 @@ Corrigez le fichier de zone en ajoutant les points manquants sur la ligne dans l
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
 
 Le rendu:
+
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/c07f3402-03f4-46f1-b78c-f768c5fbd80b)
 ------------------------------------------------------------------------------------------
 Le ping facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
