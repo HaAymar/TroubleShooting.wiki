@@ -1,37 +1,41 @@
 ## Démarrage des services
 
-Avant de commencer le troubleshooting, démarrer tous les services avec les commandes suivantes:
-- named -g : sur les serveurs DNS (Resolveur et SOA)
-- dhcpd -cf /etc/dhcp/dhcpd.conf : sur le serveur dhcp
+Avant d'entamer le processus de résolution des problèmes, démarrez tous les services en utilisant les commandes suivantes :
+- `named -g` : sur les serveurs DNS (Résolveur et SOA)
+- `dhcpd -cf /etc/dhcp/dhcpd.conf` : sur le serveur DHCP
 
-## Description situation 1
-Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise. 
+## Description de la situation 3
+
+Tout comme dans la situation 2, l'employé utilisant le poste "Client-1" a un accès normal à Internet, mais il ne peut plus accéder au site intranet de l'entreprise.
 
 ### Collecte des symptômes
-Les outils intéressants dans cette situation : 
-- ping www.google.com : fonctionne bien  
-- ping "ip_adresse_web": fonctionne bien
-- ping www.formation.lab : ne fonctionne pas
 
-Le "ping" facilite la vérification de l'accessibilité IP et de la résolution DNS d'une cible
+Les outils pertinents dans cette situation sont :
+- `ping www.google.com` : fonctionne correctement
+- `ping "adresse_ip_web"` : fonctionne correctement
+- `ping www.formation.lab` : ne fonctionne pas
 
-- nslookup www.formation.lab : NOT FOUND: NXDOMAIN
+La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS d'une cible.
 
-Il permet d'interroger le résolveur afin d'obtenir des informations sur la résolution du domaine
+- `nslookup www.formation.lab` : NOT FOUND: NXDOMAIN
 
-- Capture pour les traces wireshark
+La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
 
-![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
+- Capture des traces avec Wireshark
 
-### Déscription du problème
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/b75b9887-2925-4dc3-b2ea-e31ce2786340)
 
-L'erreur réside dans le fichier de zone pour les enregistrements de ressources (Resources Record) sur le serveur SOA. Le FQDN (Fully Qualified Domain Name) n'est pas correctement formaté. Dans cette situation, il sera nécessaire de le mettre en conformité en ajoutant un point "." à la fin du FQDN dans le fichier de configuration.
+Wireshark permet de capturer le trafic réseau en vue d'une analyse approfondie.
 
-Le lien avec les symptômes réside dans le fait que lorsqu'un ping est effectué sur www.formation.lab , le fichier de zone SOA interprète incorrectement le nom du FQDN. Celui-ci est interprété comme étant "soa.formation.lab.formation.lab" alors que ce nom n'existe pas 
+### Description du problème
+
+L'erreur se trouve dans le fichier de zone pour les enregistrements de ressources (Resources Record) sur le serveur SOA. Le FQDN (Fully Qualified Domain Name) n'est pas correctement formaté. Dans cette situation, il sera nécessaire de le corriger en ajoutant un point "." à la fin du FQDN dans le fichier de configuration.
+
+Le lien avec les symptômes réside dans le fait que lorsqu'un ping est effectué sur www.formation.lab, le fichier de zone SOA interprète incorrectement le nom du FQDN. Celui-ci est interprété comme étant "soa.formation.lab.formation.lab", alors que ce nom n'existe pas.
 
 ### Proposition de solution
 
-Corriger le fichier de zone en ajoutant les points manquants sur la ligne dans le fichier de zone "@ IN SOA soa.formation.lab." et sur la ligne "@ IN NS soa.formation.lab."
+Corrigez le fichier de zone en ajoutant les points manquants sur la ligne dans le fichier de zone "@ IN SOA soa.formation.lab." et sur la ligne "@ IN NS soa.formation.lab."
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/728ff967-f5f8-4117-a5b0-eeb94ba51384)
 
