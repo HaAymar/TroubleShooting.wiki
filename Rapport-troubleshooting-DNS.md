@@ -3,7 +3,9 @@
 Avant d'entamer le processus de résolution des problèmes, démarrez tous les services en utilisant les commandes suivantes :
 - `named -g` : sur les serveurs DNS (Résolveur et SOA)
 - `dhcpd -cf /etc/dhcp/dhcpd.conf` : sur le serveur DHCP
-- service isc-dhcp-server stop
+Pour stoper les services : 
+- `service isc-dhcp-server stop`: pour le service DHCP
+- `service named stop`: pour service soa et le résolveur
 ## Description de la situation 1
 
 L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
@@ -18,7 +20,7 @@ La commande "ping" permet de vérifier l'accessibilité IP et la résolution DNS
 
 - `nslookup www.google.com` : NOT FOUND: NXDOMAIN
 
-La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
+En utilisant la commande "nslookup", il permet d'interroger le résolveur afin d'obtenir des détails sur la résolution du domaine www.google.com
 
 - Capture des traces avec Wireshark sur le "dhcp"
 
@@ -49,22 +51,32 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ### Collecte des symptômes
 Les outils à utiliser dans cette situation :
+- ping 8.8.8.8 : Fonctionne bien
+- ping www.google.com : Fonctionne bien
+- ping www.formation.lab : Ne fonctionne pas
 
-« dig « et « nslookup » pour voir si le site intranet de l’entreprise répond bien aux requêtes 
+- nslookup www.formation.lab
 
-« ping « : pour vérifier l'accessibilité IP et la résolution DNS d'une cible 
-Description du problème
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/3cb2f17c-0b18-4800-83e3-3f8bc99ec0ea)
+
+Le résolution de www.formation.lab ne fonctionne pas
+La commande "nslookup" permet d'interroger le résolveur pour obtenir des informations sur la résolution du domaine.
+- Capture wireshark sur le résolveur
 
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/4b17b2bc-5aa7-4308-aac0-01b44a52653d)
-
-Cela signifie que le résolveur ne peut pas trouver le SOA qui contient l’adresse de « formation. lab. » pour cela il faudra regarder dans la configuration du résolveur pour pouvoir permettre une redirection 
-Proposition de solution
-Il faudra voir dans les fichiers de configuration du résolveur 
+### Description du problème
+Le résolveur fonctionne bien mais ne connaît pas l'adresse du domaine "[www.formation.lab](http://www.formation.lab/)". De plus, la configuration du SOA est correcte. Comme le résolveur ne connaît pas l'adresse du domaine "[www.formation.lab](http://www.formation.lab/)", l'erreur est située dans le fichier de configuration "named.conf". Il faudra vérifier s'il y a une configuration pour l'adresse de ce domaine.
 
 Chemin : « cd /etc/bind » fichier : « named.conf »
 
+### Proposition de solution
+
+Pour résoudre ce problème, il faudra ajouter les lignes suivantes dans le fichier de configuration du résolveur:
 ![image](https://github.com/HaAymar/TroubleShouting/assets/71372488/32a42a1f-8f06-40c5-8a0d-72eacc0d9678)
-## Description de la situation 3
+
+Celles-ci permettront au résolveur de chercher l'adresse du domaine en le "Forwardant" vers le serveur SOA où il est configuré
+
+### Description de la situation 3
 Tout comme dans la situation 2, l'employé utilisant le poste "Client-1" a un accès normal à Internet, mais il ne peut plus accéder au site intranet de l'entreprise.
 
 ### Collecte des symptômes
