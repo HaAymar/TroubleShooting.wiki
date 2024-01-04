@@ -28,13 +28,26 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 ### Collecte des symptômes
 
 Les outils pertinents dans cette situation sont :
-- ping www.formation.lab
+- ping www.formation.lab : Fonctionne Bien 
 
-- links http://www.formation.lab
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/920a0f0b-5d67-452d-8806-6fb4931d683d)
+
+- links http://www.formation.lab : Fonctionne Bien 
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/25a2392a-f63b-4a5f-842b-53b802f5e679)
 
 - Capture wireshark sur le resolveur 
 
-- apache2ctl -L
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/bee8fd6f-09c6-49f9-9eac-a699676687d1)
+
+- Capture wireshark sur le serveur web 
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/59c0887b-cc51-4fb5-b1fb-66e800c1e791)
+
+- netstat -nltpu
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/667f86e8-919f-4125-91aa-197de55400ce)
+
 
 ### Description du problème
 
@@ -43,5 +56,14 @@ Les outils pertinents dans cette situation sont :
 ### Proposition de solution
 
 Changer dans le fichier de configuration "apache2.cong" le lien avec le port en ajoutant `Listen 80`
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/70957e7a-8531-48cd-873f-c6328cc23be0)
 
 Le rendu : 
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/1a1cdd0c-f91e-4b3e-adac-fbdc85cafe12)
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/9bd8b32f-7d74-4183-a7c3-a55105fa41ad)
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/510d1311-6c79-4f8b-901b-a5e71627b8ca)
+
+
