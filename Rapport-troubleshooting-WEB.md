@@ -9,17 +9,19 @@ Pour stoper les services :
 - `service named stop`: pour service soa et le résolveur
 - `service apache2 stop` : pour le service WEB
 ----------------------------------------------------------------
-mkdir /etc/apache2/mods-enabled
+Tout d'abord on regarde si les commandes suivante tournent et que les repertoire "mods-enabled" et "sites-enabled" existent:
 
-mkdir /etc/apache2/sites-enabled
+`mkdir /etc/apache2/mods-enabled`
 
-a2enmod mpm_prefork
+`mkdir /etc/apache2/sites-enabled`
 
-a2enmod authz_core
+`a2enmod mpm_prefork`
 
-a2enmod dir
+`a2enmod authz_core`
 
-a2enmod mime
+`a2enmod dir`
+
+`a2enmod mime`
 
 ## Description première situation
 
