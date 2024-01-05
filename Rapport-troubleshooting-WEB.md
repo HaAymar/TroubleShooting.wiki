@@ -70,25 +70,28 @@ Le rendu :
 ![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/510d1311-6c79-4f8b-901b-a5e71627b8ca)
 
 
-## Description seconde situation
+## Description de la Deuxième Situation
 
-La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
+La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html. Qu'a-t-il pu se passer ?
 
-### Collecte des symptômes
+### Collecte des Symptômes
 
-- ping www.formation.lab : Fonctionne Bien 
+- `ping www.formation.lab` : Fonctionne Bien 
 
-- links http://www.formation.lab : Ne fonctionne pas  
+- `links http://www.formation.lab` : Ne fonctionne pas  
 
-- links http://192.168.0.4/index.html : Fonctionne Bien
+- `links http://192.168.0.4/index.html` : Fonctionne Bien
 
-### Description du problème
+### Description du Problème
 
-L'erreur se trouve dans le fichier "cd /etc/apache2/sites-available", le fichier pour le virtualhost n'existe pas
+D'après les captures Wireshark, la réponse après le lancement de la commande "links http://www.formation.lab" est "404 not found", ce qui signifie que la page n'a pas été trouvée. Par conséquent, l'erreur se situe au niveau du répertoire "sites-available", où l'on configure l'hébergement du site dans le virtualhost, afin de permettre l'accessibilité du site en ligne.
+
+
+L'erreur se trouve dans le fichier "cd /etc/apache2/sites-available", le fichier pour le virtualhost du site n'existe pas
 
 ### Proposition de solution
 
-Ajouter le fichier pour le "Virtualhost" et l'activer avec la commande : "a2ensite www-formation-lab"
+Ajouter le fichier pour le "Virtualhost" et l'activer avec la commande : "a2ensite www-formation-lab" et après, lancer la commande "service apache2 reload" ou "apache2ctl restart"
 
 ```
 <VirtualHost *:80>
