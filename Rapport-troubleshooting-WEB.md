@@ -83,11 +83,15 @@ La page d'accueil du site web interne de l'entreprise qui vous consulte a toujou
 - `links http://192.168.0.4/index.html` : Fonctionne Bien
 
 - Capture de trace wireshark sur le serveur web (links http://www.formation.lab) et (links http://192.168.0.4/index.html)
-
+`links http://www.formation.lab`
 ![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/940bd5e3-6cd4-4c1c-ae65-b7efeb2a2eb0)
 
+Réponse : NOT FOUND : 404
+
+`links http://192.168.0.4/index.html`
 ![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/bdcca06d-5e40-42ab-b332-9cc935cd711c)
 
+Réponse: OK : 200
 
 ### Description du Problème
 
