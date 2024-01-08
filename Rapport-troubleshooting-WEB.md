@@ -82,6 +82,13 @@ La page d'accueil du site web interne de l'entreprise qui vous consulte a toujou
 
 - `links http://192.168.0.4/index.html` : Fonctionne Bien
 
+- Capture de trace wireshark sur le serveur web (links http://www.formation.lab) et (links http://192.168.0.4/index.html)
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/940bd5e3-6cd4-4c1c-ae65-b7efeb2a2eb0)
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/bdcca06d-5e40-42ab-b332-9cc935cd711c)
+
+
 ### Description du Problème
 
 D'après les captures Wireshark, la réponse après le lancement de la commande "links http://www.formation.lab" est "404 not found", ce qui signifie que la page n'a pas été trouvée. Par conséquent, l'erreur se situe au niveau du répertoire "sites-available", où l'on configure l'hébergement du site dans le virtualhost, afin de permettre l'accessibilité du site en ligne.
@@ -102,3 +109,12 @@ Ajouter le fichier pour le "Virtualhost" et l'activer avec la commande : "a2ensi
 </VirtualHost>
 
 ```
+rendu 
+
+Capture wireshark 
+
+![image](https://github.com/HaAymar/TroubleShooting/assets/71372488/93ce5cf9-6f80-49c4-82f7-2d85f56cb4e0)
+
+links http://www.formation.lab
+
+
