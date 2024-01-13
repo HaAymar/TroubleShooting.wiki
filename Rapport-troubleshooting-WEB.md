@@ -27,7 +27,7 @@ a2enmod dir
 a2enmod mime
 ```
 
-# Description de la Première Situation
+## Description de la Première Situation
 
 Le site web interne de l'entreprise qui vous consulte a toujours été accessible
 via www.formation.lab ou bien 192.168.0.4. Malheureusement, ce site n'est plus
